@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meetingform.site Companion</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="meetingform.site" class="brand-icon" />
+        <div>
+          <div class="brand-title">meetingform<span>.site</span></div>
+          <div id="sync-status" class="brand-sub">Checking status...</div>
+        </div>
+      </div>
+      <button id="sync-btn" type="button" class="icon-btn" title="Sync now">Sync</button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="forms" role="tab" aria-selected="true">
+        Forms
+      </button>
+      <button type="button" class="tab" data-tab="inbox" role="tab" aria-selected="false">
+        Inbox <span id="pending-pill" class="pill hidden">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="settings" role="tab" aria-selected="false">
+        Settings
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- Forms View -->
+      <section id="view-forms" class="view">
+        <div class="section-header">
+          <h2>Meeting Forms</h2>
+          <button id="toggle-new-form-btn" type="button" class="btn-primary">+ New Form</button>
+        </div>
+
+        <form id="quick-create-form" class="card create-box hidden">
+          <div class="field">
+            <label for="new-title">Form Title *</label>
+            <input id="new-title" type="text" required placeholder="e.g. Intro Call" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="new-slug">Slug</label>
+              <input id="new-slug" type="text" placeholder="intro-call" />
+            </div>
+            <div class="field">
+              <label for="new-duration">Duration</label>
+              <select id="new-duration">
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="new-host">Host Name</label>
+              <input id="new-host" type="text" value="Jordan Ellis" />
+            </div>
+            <div class="field">
+              <label for="new-location">Format</label>
+              <select id="new-location">
+                <option value="video">Video Call</option>
+                <option value="phone">Phone Call</option>
+                <option value="in_person">In Person</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="cancel-new-form-btn" type="button" class="btn-ghost">Cancel</button>
+            <button type="submit" class="btn-primary">Create Form</button>
+          </div>
+        </form>
+
+        <div id="forms-list" class="stack"></div>
+      </section>
+
+      <!-- Inbox View -->
+      <section id="view-inbox" class="view hidden">
+        <div class="filters">
+          <div class="filter-pills" id="inbox-filter-pills">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+            <button type="button" class="filter-pill" data-filter="confirmed">Confirmed</button>
+            <button type="button" class="filter-pill" data-filter="declined">Declined</button>
+          </div>
+          <input
+            id="inbox-search"
+            type="search"
+            class="search-input"
+            placeholder="Search attendee or topic..."
+          />
+        </div>
+        <div id="submissions-list" class="stack"></div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="view-settings" class="view hidden">
+        <form id="settings-form" class="card stack">
+          <div class="field">
+            <label for="setting-base-url">Workspace URL</label>
+            <input
+              id="setting-base-url"
+              type="url"
+              required
+              placeholder="https://meetingform.site"
+            />
+            <span class="hint">
+              Use <code>https://meetingform.site</code> or <code>http://localhost:8080</code> for local testing.
+            </span>
+          </div>
+          <div class="field">
+            <label for="setting-sync-mode">Sync Mode</label>
+            <select id="setting-sync-mode">
+              <option value="auto">Auto-sync with workspace (offline fallback)</option>
+              <option value="local">Offline local storage only</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button id="reset-demo-btn" type="button" class="btn-ghost danger-text">
+              Reset Sample Data
+            </button>
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </div>
+        </form>
+
+        <div class="card note-box">
+          <strong>Shortcut:</strong> Press <code>Ctrl+Shift+M</code> (or <code>Cmd+Shift+M</code> on
+          Mac) from any tab to toggle this side panel.
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

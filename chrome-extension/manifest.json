@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "meetingform.site Companion",
+  "version": "1.0.0",
+  "description": "Quickly copy meeting booking links, create intake forms, and approve or decline pending requests from Chrome's side panel.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open meetingform.site Side Panel",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "alarms",
+    "contextMenus",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://meetingform.site/*",
+    "http://localhost:8080/*"
+  ],
+  "commands": {
+    "open-meetingform-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Open the meetingform.site side panel"
+    }
+  }
+}
